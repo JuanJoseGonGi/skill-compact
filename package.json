@@ -1,0 +1,38 @@
+{
+  "name": "skill-compact",
+  "version": "0.1.0",
+  "description": "Agent skill that compacts, deduplicates, and restructures agent skills following agentskills.io best practices",
+  "type": "module",
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx watch src/index.ts",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "agent-skills",
+    "skill-compact",
+    "claude-code",
+    "cursor",
+    "openskills",
+    "skills-sh",
+    "deduplication",
+    "compaction"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3"
+  },
+  "engines": {
+    "node": ">=20.6.0"
+  }
+}
