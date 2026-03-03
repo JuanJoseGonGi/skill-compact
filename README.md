@@ -12,16 +12,16 @@
 
 Agent skills accumulate fast. Install a few collections from [openskills](https://github.com/numman-ali/openskills), [skills.sh](https://github.com/vercel-labs/skills), or [skillshare](https://github.com/runkids/skillshare) and you end up with 100+ skills competing for context.
 
-We ran `skill-compact` against a real collection of **120 installed skills**:
+We ran `skill-compact` against a real collection of **120 installed skills** and found:
 
-| Metric | Before |
-|--------|--------|
+| Metric | Value |
+|--------|-------|
 | Total SKILL.md lines | **25,874** |
 | Estimated tokens | **~222,000** |
 | Skills with duplicated content | **16** across 4 clusters |
-| Shared boilerplate (CRO skills alone) | **~30-40%** copy-pasted verbatim |
+| Shared boilerplate in worst cluster | **~30-40%** copy-pasted verbatim |
 
-The CRO/marketing cluster (6 skills) shares the same assessment template, output format, and measurement framework word-for-word. The animation cluster (4 skills) duplicates 5-6 rules between files. That's context budget burned on redundancy.
+When skills come from different authors or collections, they often duplicate shared patterns — identical assessment templates, copy-pasted best-practice lists, repeated boilerplate sections. That's context budget burned on redundancy.
 
 **skill-compact finds the duplication, suggests a strategy, and lets your agent do the rewriting.** No separate API key needed — the tool is itself a skill, and the hosting agent is the LLM.
 
@@ -64,28 +64,28 @@ The agent provides the intelligence. The scripts handle file I/O, backup, valida
 
 Five compaction strategies, applied per-cluster:
 
-| Strategy | When | Real example |
-|----------|------|--------------|
-| **merge** | 2+ skills with >30% content duplication | `12-principles-of-animation` + `to-spring-or-not-to-spring` &rarr; single `animation-audit` skill |
-| **absorb** | Small skill is a subset of a larger one | `vue-router-best-practices` (23 lines) &rarr; reference in `vue-best-practices` |
-| **extract-shared** | Group shares boilerplate template | 6 CRO skills share ~30% template &rarr; shared `references/cro-framework.md` |
-| **refactor** | Single skill >300 lines, no references/ | `popup-cro` (454 lines) &rarr; body + reference files using progressive disclosure |
-| **no-op** | Already well-structured | `cloudflare` hub skill (gold standard) &rarr; no changes |
+| Strategy | When | Example |
+|----------|------|---------|
+| **merge** | 2+ skills with >30% content duplication | Two overlapping animation-audit skills &rarr; single unified skill |
+| **absorb** | Small skill is a subset of a larger one | A 23-line router skill &rarr; becomes a reference file in the parent framework skill |
+| **extract-shared** | Group shares boilerplate template | 6 skills sharing ~30% identical content &rarr; shared `references/common.md` |
+| **refactor** | Single skill >300 lines, no references/ | 450-line monolith &rarr; concise body + reference files (progressive disclosure) |
+| **no-op** | Already well-structured | Skill already uses references/ and is under limits &rarr; no changes |
 
-## Example: CRO cluster compaction
+## Example
 
-The scanner found 6 CRO/marketing skills sharing identical boilerplate:
+Imagine 6 skills in the same domain that each include an identical assessment template, output format, and measurement framework — copy-pasted verbatim across all of them:
 
 ```
-page-cro         (382 lines)  ─┐
-signup-flow-cro  (398 lines)   │  Assessment template: identical
-form-cro         (371 lines)   ├─ Output format: identical
-popup-cro        (454 lines)   │  Measurement framework: identical
-onboarding-cro   (403 lines)   │  Unique content: 60-70% each
-paywall-upgrade-cro (389 lines)─┘
+skill-a  (382 lines)  ─┐
+skill-b  (398 lines)   │  Assessment template: identical
+skill-c  (371 lines)   ├─ Output format: identical
+skill-d  (454 lines)   │  Measurement framework: identical
+skill-e  (403 lines)   │  Unique content: 60-70% each
+skill-f  (389 lines)  ─┘
 ```
 
-**Strategy: extract-shared** — Pull the shared assessment template, output format, and measurement framework into `references/cro-framework.md`. Each skill references it instead of duplicating it.
+**Strategy: extract-shared** — Pull the shared content into a single `references/shared-framework.md`. Each skill references it instead of duplicating it.
 
 **Result:** ~800 lines eliminated, ~7K tokens freed, zero information lost.
 
